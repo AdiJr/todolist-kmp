@@ -3,7 +3,9 @@ package com.adijr.todolist.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-/** Semantic colour tokens from the Tidy design (CSS custom properties on `.app`). */
+/**
+ * Semantic colour tokens from the Tidy design (CSS custom properties on `.app`).
+ */
 @Immutable
 class TidyColors(
     val background: Color,
@@ -44,7 +46,10 @@ internal val DarkTidyColors = TidyColors(
     success = Color(0xFF12A594),
 )
 
-/** Colours users can pick for a tag. Same in light and dark. */
+/**
+ * Colours users can pick for a tag.
+ * Same in light and dark.
+ */
 object TagColors {
     val Amber = Color(0xFFE0872F)
     val Blue = Color(0xFF5B7CFA)

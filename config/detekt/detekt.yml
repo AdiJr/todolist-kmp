@@ -1,0 +1,44 @@
+# Layered on top of detekt's defaults (buildUponDefaultConfig = true). Only deviations live here.
+Compose:
+  CompositionLocalAllowlist:
+    allowedCompositionLocals: ['LocalTidyColors', 'LocalTidyTypography']
+
+ktlint:
+  FunctionSignature:
+    # Two or more parameters: one per line, for readability.
+    forceMultilineWhenParameterCountGreaterOrEqualThan: 2
+
+naming:
+  FunctionNaming:
+    # Composables are PascalCase by Compose convention; iOS entry points follow Swift/UIKit naming.
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/iosMain/**', '**/*Test.kt'] # tests use `subject_condition` names
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Z0-9_]*'
+
+style:
+  MagicNumber:
+    # Design tokens (dp/sp/colour values) are the point of the theme and UI files.
+    ignoreAnnotated: ['Composable']
+    excludes:
+      - '**/ui/theme/**'
+      - '**/*Test.kt'
+      - '**/*Preview*.kt'
+  MaxLineLength:
+    maxLineLength: 120
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']
+
+complexity:
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    ignoreDefaultParameters: true
+  TooManyFunctions:
+    ignoreAnnotated: ['Composable']
+
+comments:
+  UndocumentedPublicClass:
+    active: false # KDoc is encouraged for meaningful API, not forced on every class; see .claude/rules.
+  UndocumentedPublicFunction:
+    active: false

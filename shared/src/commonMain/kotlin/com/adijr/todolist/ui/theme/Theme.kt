@@ -18,44 +18,71 @@ private val LocalTidyTypography = staticCompositionLocalOf { TidyTypography() }
  * from any composable instead of hard-coding values.
  */
 object TidyTheme {
+
     val colors: TidyColors
-        @Composable @ReadOnlyComposable get() = LocalTidyColors.current
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalTidyColors.current
 
     val typography: TidyTypography
-        @Composable @ReadOnlyComposable get() = LocalTidyTypography.current
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalTidyTypography.current
 }
 
 @Composable
 fun TidyTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    isDarkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val colors = if (darkTheme) DarkTidyColors else LightTidyColors
-    val materialScheme = if (darkTheme) {
+    val colors = if (isDarkTheme) DarkTidyColors else LightTidyColors
+    val materialColorScheme = if (isDarkTheme) {
         darkColorScheme(
-            primary = colors.accent, onPrimary = colors.onAccent,
-            background = colors.background, onBackground = colors.ink,
-            surface = colors.surface, onSurface = colors.ink,
+            primary = colors.accent,
+            onPrimary = colors.onAccent,
+            background = colors.background,
+            onBackground = colors.ink,
+            surface = colors.surface,
+            onSurface = colors.ink,
         )
     } else {
         lightColorScheme(
-            primary = colors.accent, onPrimary = colors.onAccent,
-            background = colors.background, onBackground = colors.ink,
-            surface = colors.surface, onSurface = colors.ink,
+            primary = colors.accent,
+            onPrimary = colors.onAccent,
+            background = colors.background,
+            onBackground = colors.ink,
+            surface = colors.surface,
+            onSurface = colors.ink,
         )
     }
 
-    val display = rememberDisplayFontFamily()
-    val body = rememberBodyFontFamily()
-    val typography = remember(display, body) { TidyTypography(display, body) }
+    val displayFontFamily = rememberDisplayFontFamily()
+    val bodyFontFamily = rememberBodyFontFamily()
+    val typography = remember(
+        displayFontFamily,
+        bodyFontFamily,
+    ) {
+        TidyTypography(
+            displayFontFamily,
+            bodyFontFamily,
+        )
+    }
 
     CompositionLocalProvider(
         LocalTidyColors provides colors,
         LocalTidyTypography provides typography,
     ) {
         MaterialTheme(
-            colorScheme = materialScheme,
-            typography = remember(display, body) { tidyMaterialTypography(display, body) },
+            colorScheme = materialColorScheme,
+            typography = remember(
+                displayFontFamily,
+                bodyFontFamily,
+            ) {
+                tidyMaterialTypography(
+                    displayFontFamily,
+                    bodyFontFamily,
+                )
+            },
             content = content,
         )
     }

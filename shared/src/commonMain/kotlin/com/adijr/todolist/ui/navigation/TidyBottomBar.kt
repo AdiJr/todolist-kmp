@@ -40,17 +40,21 @@ private val PillWidth = 58.dp
 private val PillHeight = 32.dp
 private val ItemVerticalPadding = 2.dp
 
-/** How long the pill takes to glide to the selected tab. Raise for slower, lower for snappier. */
-private const val PillSlideMillis = 400
+/**
+ * How long the pill takes to glide to the selected tab.
+ * Raise for slower, lower for snappier.
+ */
+private const val PILL_SLIDE_MILLIS = 400
 
 @Composable
 fun TidyBottomBar(
-    selected: Destination,
-    onSelect: (Destination) -> Unit,
+    selectedDestination: Destination,
+    onDestinationSelect: (Destination) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = TidyTheme.colors
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(colors.surface),
     ) {
@@ -59,24 +63,35 @@ fun TidyBottomBar(
         BoxWithConstraints(
             modifier = Modifier
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp),
+                .padding(
+                    start = 12.dp,
+                    end = 12.dp,
+                    top = 8.dp,
+                    bottom = 10.dp,
+                ),
         ) {
             val density = LocalDensity.current
             val itemWidthPx = with(density) { (maxWidth / Destination.entries.size).toPx() }
             val pillWidthPx = with(density) { PillWidth.toPx() }
 
-            val position by animateFloatAsState(
-                targetValue = selected.ordinal.toFloat(),
-                animationSpec = tween(durationMillis = PillSlideMillis, easing = FastOutSlowInEasing),
+            val pillPosition by animateFloatAsState(
+                targetValue = selectedDestination.ordinal.toFloat(),
+                animationSpec = tween(
+                    durationMillis = PILL_SLIDE_MILLIS,
+                    easing = FastOutSlowInEasing,
+                ),
             )
             Box(
                 modifier = Modifier
                     .offset {
                         IntOffset(
-                            x = (position * itemWidthPx + (itemWidthPx - pillWidthPx) / 2).toInt(),
+                            x = (pillPosition * itemWidthPx + (itemWidthPx - pillWidthPx) / 2).toInt(),
                             y = ItemVerticalPadding.roundToPx(),
                         )
-                    }.size(width = PillWidth, height = PillHeight)
+                    }.size(
+                        width = PillWidth,
+                        height = PillHeight,
+                    )
                     .clip(RoundedCornerShape(PillHeight / 2))
                     .background(colors.segment),
             )
@@ -85,8 +100,8 @@ fun TidyBottomBar(
                 Destination.entries.forEach { destination ->
                     TidyBottomBarItem(
                         destination = destination,
-                        selected = destination == selected,
-                        onClick = { onSelect(destination) },
+                        isSelected = destination == selectedDestination,
+                        onClick = { onDestinationSelect(destination) },
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -98,28 +113,31 @@ fun TidyBottomBar(
 @Composable
 private fun TidyBottomBarItem(
     destination: Destination,
-    selected: Boolean,
+    isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TidyTheme.colors
-    val contentColor by animateColorAsState(if (selected) colors.ink else colors.muted)
+    val contentColor by animateColorAsState(if (isSelected) colors.ink else colors.muted)
 
     Column(
         modifier =
-            modifier
-                .selectable(
-                    selected = selected,
-                    onClick = onClick,
-                    role = Role.Tab,
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                ).padding(vertical = ItemVerticalPadding),
+        modifier
+            .selectable(
+                selected = isSelected,
+                onClick = onClick,
+                role = Role.Tab,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+            ).padding(vertical = ItemVerticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Box(
-            modifier = Modifier.size(width = PillWidth, height = PillHeight),
+            modifier = Modifier.size(
+                width = PillWidth,
+                height = PillHeight,
+            ),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

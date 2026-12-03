@@ -22,15 +22,15 @@ dependencies {
 android {
     namespace = "com.adijr.todolist"
     compileSdk {
-        version = release(libs.versions.android.compileSdk.get().toInt()) {
-            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        version = release(37) {
+            minorApiLevel = 1
         }
     }
 
     defaultConfig {
         applicationId = "com.adijr.todolist"
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
+        minSdk = 30
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
     }

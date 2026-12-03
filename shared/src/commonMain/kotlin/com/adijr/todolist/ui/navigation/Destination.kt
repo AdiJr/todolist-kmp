@@ -7,7 +7,9 @@ import todolistkmp.shared.generated.resources.ic_tags
 import todolistkmp.shared.generated.resources.ic_today
 import todolistkmp.shared.generated.resources.ic_upcoming
 
-/** Top-level destinations shown in the bottom navigation bar. */
+/**
+ * Top-level destinations shown in the bottom navigation bar.
+ */
 enum class Destination(val label: String, val icon: DrawableResource) {
 
     Inbox("Inbox", Res.drawable.ic_inbox),
